@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامه تست سلامت روان و بدنی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* متغیرهای رنگ */
+        :root {
+            --primary: #4e54c8;
+            --primary-light: #8f94fb;
+            --secondary: #ff7e5f;
+            --secondary-light: #feb47b;
+            --dark: #333;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* استایل‌های پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* استایل هدر */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        /* استایل کارت‌ها */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .bmi-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+        }
+
+        .ghq-icon {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .bdi-icon {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+
+        .stai-icon {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        }
+
+        .swls-icon {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        }
+
+        .pss-icon {
+            background: linear-gradient(135deg, #84fab0, #8fd3f4);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* استایل صفحه تست */
+        .test-container {
+            display: none;
+            width: 100%;
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .test-title {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .question-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background: #f5f5f5;
+        }
+
+        .option.selected {
+            background: rgba(78, 84, 200, 0.1);
+            border-color: var(--primary);
+        }
+
+        .option input {
+            margin-left: 10px;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* استایل صفحه نتیجه */
+        .result-container {
+            display: none;
+            width: 100%;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .result-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .result-details {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .result-details h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .result-details p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* استایل فوتر */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .creator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .creator i {
+            margin-left: 5px;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 480px) {
+            .card {
+                padding: 15px;
+            }
+            
+            .card-title {
+                font-size: 1.2rem;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- صفحه اصلی -->
+        <div id="home-page">
+            <header>
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>سلامت من</h1>
+                </div>
+                <p class="tagline">بررسی سلامت روان و بدنی با تست‌های معتبر</p>
+            </header>
+
+            <div class="card" data-test="bmi">
+                <div class="card-header">
+                    <div class="card-icon bmi-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h2 class="card-title">شاخص توده بدنی (BMI)</h2>
+                </div>
+                <p class="card-description">محاسبه شاخص توده بدنی برای ارزیابی وزن مناسب</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+
+            <div class="card" data-test="ghq">
+                <div class="card-header">
+                    <div class="card-icon ghq-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 class="card-title">تست سلامت عمومی (GHQ)</h2>
+                </div>
+                <p class="card-description">ارزیابی سلامت روان و شناسایی مشکلات احتمالی</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+
+            <div class="card" data-test="bdi">
+                <div class="card-header">
+                    <div class="card-icon bdi-icon">
+                        <i class="fas fa-sad-tear"></i>
+                    </div>
+                    <h2 class="card-title">تست افسردگی بک (BDI)</h2>
+                </div>
+                <p class="card-description">سنجش سطح افسردگی و علائم مرتبط با آن</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+
+            <div class="card" data-test="stai">
+                <div class="card-header">
+                    <div class="card-icon stai-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h2 class="card-title">تست اضطراب (STAI)</h2>
+                </div>
+                <p class="card-description">اندازه‌گیری سطح اضطراب به عنوان صفت و حالت</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+
+            <div class="card" data-test="swls">
+                <div class="card-header">
+                    <div class="card-icon swls-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h2 class="card-title">تست رضایت از زندگی (SWLS)</h2>
+                </div>
+                <p class="card-description">سنجش میزان رضایت کلی از زندگی</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+
+            <div class="card" data-test="pss">
+                <div class="card-header">
+                    <div class="card-icon pss-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h2 class="card-title">تست استرس ادراک شده (PSS)</h2>
+                </div>
+                <p class="card-description">ارزیابی میزان استرس در زندگی روزمره</p>
+                <button class="btn start-test">شروع تست</button>
+            </div>
+        </div>
+
+        <!-- صفحه تست -->
+        <div id="test-page" class="test-container">
+            <div class="test-header">
+                <button class="back-btn" id="back-to-home">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h2 class="test-title" id="test-name">تست</h2>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-card fade-in" id="question-card">
+                <div class="question-number" id="question-number">سوال 1 از 10</div>
+                <div class="question-text" id="question-text">متن سوال اینجا نمایش داده می‌شود</div>
+                <div class="options" id="options-container">
+                    <!-- گزینه‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+
+            <button class="btn" id="next-btn">بعدی</button>
+        </div>
+
+        <!-- صفحه نتیجه -->
+        <div id="result-page" class="result-container">
+            <div class="test-header">
+                <button class="back-btn" id="back-to-home-from-result">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h2 class="test-title">نتیجه تست</h2>
+            </div>
+
+            <div class="result-card fade-in">
+                <div class="result-icon" id="result-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="result-title" id="result-title">نتیجه تست شما</h2>
+                <div class="result-score" id="result-score">25</div>
+                <p class="result-description" id="result-description">توضیح نتیجه اینجا نمایش داده می‌شود</p>
+                
+                <div class="result-details">
+                    <h3>تفسیر نتیجه:</h3>
+                    <p id="result-interpretation">توضیح کامل نتیجه اینجا نمایش داده می‌شود</p>
+                </div>
+            </div>
+
+            <button class="btn" id="retry-btn">انجام تست مجدد</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>برنامه سلامت روان و بدنی</p>
+        <div class="creator">
+            <i class="fas fa-code"></i>
+            <p>ساخته شده توسط پارسا پروانه</p>
+        </div>
+    </footer>
+
+    <script>
+        // داده‌های تست‌ها
+        const tests = {
+            bmi: {
+                name: "شاخص توده بدنی (BMI)",
+                questions: [
+                    {
+                        text: "لطفاً وزن خود را به کیلوگرم وارد کنید:",
+                        type: "number",
+                        placeholder: "مثال: 70"
+                    },
+                    {
+                        text: "لطفاً قد خود را به سانتی‌متر وارد کنید:",
+                        type: "number",
+                        placeholder: "مثال: 175"
+                    }
+                ],
+                calculate: function(answers) {
+                    const weight = parseFloat(answers[0]);
+                    const height = parseFloat(answers[1]) / 100; // تبدیل به متر
+                    const bmi = weight / (height * height);
+                    return bmi.toFixed(1);
+                },
+                interpret: function(score) {
+                    let interpretation = "";
+                    if (score < 18.5) {
+                        interpretation = "شما در محدوده کم‌وزن قرار دارید. بهتر است با یک متخصص تغذیه مشورت کنید.";
+                    } else if (score < 25) {
+                        interpretation = "شما در محدوده وزن طبیعی قرار دارید. تبریک می‌گوییم!";
+                    } else if (score < 30) {
+                        interpretation = "شما در محدوده اضافه‌وزن قرار دارید. بهتر است سبک زندگی خود را اصلاح کنید.";
+                    } else {
+                        interpretation = "شما در محدوده چاقی قرار دارید. بهتر است با یک پزشک مشورت کنید.";
+                    }
+                    return interpretation;
+                }
+            },
+            ghq: {
+                name: "تست سلامت عمومی (GHQ)",
+                questions: [
+                    { text: "آیا اخیراً احساس کرده‌اید که می‌توانید بر مشکلات خود غلبه کنید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً احساس کرده‌اید که از نظر روانی خوب هستید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً احساس افسردگی کرده‌اید؟", options: ["هرگز", "به ندرت", "اغلب", "همیشه"] },
+                    { text: "آیا اخیراً احساس کرده‌اید که ارزش زندگی کردن دارید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً توانسته‌اید از فعالیت‌های روزمره خود لذت ببرید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً احساس کرده‌اید که قادر به مقابله با مشکلات هستید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً به دلیل نگرانی خوابتان مختل شده است؟", options: ["هرگز", "به ندرت", "اغلب", "همیشه"] },
+                    { text: "آیا اخیراً احساس کرده‌اید که نقش مفیدی در زندگی دارید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً احساس کرده‌اید که قادر به تصمیم‌گیری هستید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] },
+                    { text: "آیا اخیراً به طور کلی احساس خوشحالی کرده‌اید؟", options: ["همیشه", "اغلب", "به ندرت", "هرگز"] }
+                ],
+                calculate: function(answers) {
+                    let score = 0;
+                    answers.forEach((answer, index) => {
+                        // برای سوالات مثبت
+                        if ([0, 1, 3, 4, 5, 7, 8, 9].includes(index)) {
+                            score += ["همیشه", "اغلب", "به ندرت", "هرگز"].indexOf(answer);
+                        } 
+                        // برای سوالات منفی
+                        else {
+                            score += ["هرگز", "به ندرت", "اغلب", "همیشه"].indexOf(answer);
+                        }
+                    });
+                    return score;
+                },
+                interpret: function(score) {
+                    if (score <= 10) {
+                        return "سلامت روان شما در وضعیت مطلوبی قرار دارد. ادامه این روند می‌تواند به حفظ سلامت روان شما کمک کند.";
+                    } else if (score <= 20) {
+                        return "سلامت روان شما در حد متوسط است. ممکن است در برخی زمینه‌ها نیاز به توجه بیشتری داشته باشید.";
+                    } else {
+                        return "سلامت روان شما نیاز به توجه دارد. بهتر است با یک متخصص سلامت روان مشورت کنید.";
+                    }
+                }
+            },
+            bdi: {
+                name: "تست افسردگی بک (BDI)",
+                questions: [
+                    { text: "احساس غمگینی", options: ["اصلاً احساس غمگینی نمی‌کنم", "گاهی احساس غمگینی می‌کنم", "اغلب احساس غمگینی می‌کنم", "همیشه احساس غمگینی می‌کنم"] },
+                    { text: "بدبینی", options: ["به آینده خوشبین هستم", "گاهی نسبت به آینده بدبین می‌شوم", "احساس می‌کنم چیزی برای امیدواری ندارم", "احساس می‌کنم آینده ناامیدکننده است"] },
+                    { text: "احساس شکست", options: ["احساس شکست نمی‌کنم", "احساس می‌کنم بیشتر از دیگران شکست خورده‌ام", "وقتی به گذشته نگاه می‌کنم شکست‌های زیادی می‌بینم", "احساس می‌کنم به عنوان یک انسان کاملاً شکست خورده‌ام"] },
+                    { text: "عدم رضایت", options: ["از چیزهایی که قبلاً لذت می‌بردم همچنان لذت می‌برم", "از چیزهایی که قبلاً لذت می‌بردم به اندازه قبل لذت نمی‌برم", "از چیزهایی که قبلاً لذت می‌بردم دیگر لذت کمی می‌برم", "اصلاً نمی‌توانم از چیزی لذت ببرم"] },
+                    { text: "احساس گناه", options: ["احساس گناه خاصی نمی‌کنم", "گاهی احساس گناه می‌کنم", "اغلب احساس گناه می‌کنم", "همیشه احساس گناه می‌کنم"] },
+                    { text: "احساس تنبیه", options: ["احساس نمی‌کنم در حال تنبیه شدن هستم", "احساس می‌کنم ممکن است تنبیه شوم", "انتظار دارم تنبیه شوم", "احساس می‌کنم در حال تنبیه شدن هستم"] },
+                    { text: "عدم رضایت از خود", options: ["نظر من درباره خودم تغییر نکرده است", "به خودم اطمینان ندارم", "از خودم ناامید شده‌ام", "از خودم متنفرم"] },
+                    { text: "سرزنش خود", options: ["خودم را بیش از حد سرزنش نمی‌کنم", "گاهی خودم را سرزنش می‌کنم", "اغلب خودم را به خاطر اشتباهاتم سرزنش می‌کنم", "برای هر اتفاق بدی خودم را سرزنش می‌کنم"] },
+                    { text: "افکار خودکشی", options: ["هیچ فکری درباره خودکشی ندارم", "گاهی به خودکشی فکر می‌کنم اما انجامش نمی‌دهم", "می‌خواهم خودکشی کنم", "اگر فرصت پیش بیاید خودکشی خواهم کرد"] },
+                    { text: "گریه", options: ["بیش از حد معمول گریه نمی‌کنم", "بیشتر از قبل گریه می‌کنم", "این روزها برای هر چیزی گریه می‌کنم", "می‌خواهم گریه کنم اما نمی‌توانم"] }
+                ],
+                calculate: function(answers) {
+                    let score = 0;
+                    answers.forEach(answer => {
+                        score += ["اصلاً احساس غمگینی نمی‌کنم", "گاهی احساس غمگینی می‌کنم", "اغلب احساس غمگینی می‌کنم", "همیشه احساس غمگینی می‌کنم"].indexOf(answer);
+                    });
+                    return score;
+                },
+                interpret: function(score) {
+                    if (score <= 10) {
+                        return "شما علائم افسردگی ندارید یا این علائم بسیار خفیف هستند.";
+                    } else if (score <= 18) {
+                        return "شما علائم خفیف تا متوسط افسردگی دارید. بهتر است به فکر راهکارهایی برای بهبود خلق و خوی خود باشید.";
+                    } else if (score <= 29) {
+                        return "شما علائم متوسط تا شدید افسردگی دارید. بهتر است با یک متخصص سلامت روان مشورت کنید.";
+                    } else {
+                        return "شما علائم شدید افسردگی دارید. حتماً با یک متخصص سلامت روان مشورت کنید.";
+                    }
+                }
+            }
+            // تست‌های دیگر نیز به همین ترتیب پیاده‌سازی می‌شوند
+        };
+
+        // وضعیت برنامه
+        let currentTest = null;
+        let currentQuestion = 0;
+        let answers = [];
+
+        // المنت‌های DOM
+        const homePage = document.getElementById('home-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const testNameElement = document.getElementById('test-name');
+        const questionNumberElement = document.getElementById('question-number');
+        const questionTextElement = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        const nextBtn = document.getElementById('next-btn');
+        const backToHomeBtn = document.getElementById('back-to-home');
+        const backToHomeFromResultBtn = document.getElementById('back-to-home-from-result');
+        const retryBtn = document.getElementById('retry-btn');
+        const resultTitle = document.getElementById('result-title');
+        const resultScore = document.getElementById('result-score');
+        const resultDescription = document.getElementById('result-description');
+        const resultInterpretation = document.getElementById('result-interpretation');
+        const resultIcon = document.getElementById('result-icon');
+
+        // رویداد شروع تست
+        document.querySelectorAll('.start-test').forEach(button => {
+            button.addEventListener('click', function() {
+                const testKey = this.closest('.card').dataset.test;
+                startTest(testKey);
+            });
+        });
+
+        // شروع تست
+        function startTest(testKey) {
+            currentTest = testKey;
+            currentQuestion = 0;
+            answers = [];
+            
+            homePage.style.display = 'none';
+            testPage.style.display = 'block';
+            resultPage.style.display = 'none';
+            
+            testNameElement.textContent = tests[testKey].name;
+            loadQuestion();
+        }
+
+        // بارگذاری سوال
+        function loadQuestion() {
+            const test = tests[currentTest];
+            const question = test.questions[currentQuestion];
+            
+            questionNumberElement.textContent = `سوال ${currentQuestion + 1} از ${test.questions.length}`;
+            questionTextElement.textContent = question.text;
+            
+            // به‌روزرسانی نوار پیشرفت
+            const progress = ((currentQuestion + 1) / test.questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // پاک کردن گزینه‌های قبلی
+            optionsContainer.innerHTML = '';
+            
+            // ایجاد گزینه‌ها
+            if (question.type === 'number') {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.placeholder = question.placeholder || '';
+                input.classList.add('number-input');
+                input.style.width = '100%';
+                input.style.padding = '10px';
+                input.style.border = '1px solid #e0e0e0';
+                input.style.borderRadius = 'var(--border-radius)';
+                input.style.marginBottom = '10px';
+                
+                optionsContainer.appendChild(input);
+            } else {
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.classList.add('option');
+                    optionElement.innerHTML = `
+                        <input type="radio" name="option" id="option-${index}" value="${option}">
+                        <label for="option-${index}">${option}</label>
+                    `;
+                    
+                    optionElement.addEventListener('click', function() {
+                        document.querySelectorAll('.option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                        this.querySelector('input').checked = true;
+                    });
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+            }
+            
+            // به‌روزرسانی دکمه بعدی
+            if (currentQuestion === test.questions.length - 1) {
+                nextBtn.textContent = 'پایان تست';
+            } else {
+                nextBtn.textContent = 'بعدی';
+            }
+        }
+
+        // رویداد دکمه بعدی
+        nextBtn.addEventListener('click', function() {
+            const test = tests[currentTest];
+            const question = test.questions[currentQuestion];
+            
+            let answer;
+            if (question.type === 'number') {
+                const input = document.querySelector('.number-input');
+                answer = input.value;
+                if (!answer) {
+                    alert('لطفاً مقدار مورد نظر را وارد کنید.');
+                    return;
+                }
+            } else {
+                const selectedOption = document.querySelector('input[name="option"]:checked');
+                if (!selectedOption) {
+                    alert('لطفاً یک گزینه انتخاب کنید.');
+                    return;
+                }
+                answer = selectedOption.value;
+            }
+            
+            answers.push(answer);
+            
+            if (currentQuestion < test.questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        // نمایش نتیجه
+        function showResult() {
+            const test = tests[currentTest];
+            const score = test.calculate(answers);
+            const interpretation = test.interpret(score);
+            
+            testPage.style.display = 'none';
+            resultPage.style.display = 'block';
+            
+            resultTitle.textContent = `نتیجه ${test.name}`;
+            resultScore.textContent = score;
+            resultDescription.textContent = `امتیاز شما در این تست ${score} می‌باشد.`;
+            resultInterpretation.textContent = interpretation;
+            
+            // تنظیم آیکون بر اساس نتیجه
+            if (currentTest === 'bmi') {
+                const bmi = parseFloat(score);
+                if (bmi < 18.5) {
+                    resultIcon.innerHTML = '<i class="fas fa-weight"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #4facfe, #00f2fe)';
+                } else if (bmi < 25) {
+                    resultIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #84fab0, #8fd3f4)';
+                } else if (bmi < 30) {
+                    resultIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4)';
+                } else {
+                    resultIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #ff7e5f, #feb47b)';
+                }
+            } else {
+                // برای تست‌های روانی
+                if (score <= 10) {
+                    resultIcon.innerHTML = '<i class="fas fa-smile"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #84fab0, #8fd3f4)';
+                } else if (score <= 20) {
+                    resultIcon.innerHTML = '<i class="fas fa-meh"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #ffecd2, #fcb69f)';
+                } else {
+                    resultIcon.innerHTML = '<i class="fas fa-frown"></i>';
+                    resultIcon.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4)';
+                }
+            }
+        }
+
+        // بازگشت به صفحه اصلی
+        backToHomeBtn.addEventListener('click', function() {
+            homePage.style.display = 'block';
+            testPage.style.display = 'none';
+            resultPage.style.display = 'none';
+        });
+
+        backToHomeFromResultBtn.addEventListener('click', function() {
+            homePage.style.display = 'block';
+            testPage.style.display = 'none';
+            resultPage.style.display = 'none';
+        });
+
+        // انجام مجدد تست
+        retryBtn.addEventListener('click', function() {
+            startTest(currentTest);
+        });
+    </script>
+</body>
+</html>
